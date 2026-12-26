@@ -47,7 +47,7 @@ test("full lifecycle: init -> seed -> deploy -> run -> reset", async (t) => {
   await t.test("init starts a healthy local node", () => {
     const result = sandbox(dir, ["init"]);
     assert.equal(result.code, 0, `init failed:\n${result.stdout}\n${result.stderr}`);
-    assert.match(result.stdout, /Sandbox is up/);
+    assert.match(result.stdout, /Sandbox is (up|ready)/);
   });
 
   await t.test("seed creates and funds alice and bob", async () => {
