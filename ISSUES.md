@@ -1,6 +1,6 @@
 # Issues Backlog
 
-This file mirrors all **75 open scoped issues** filed on [GitHub Issues](https://github.com/Mike008-Div/Soroban_sandbox/issues) with identical issue numbers, titles, and labels.
+This file mirrors all **75 scoped issues** (**69 open**, **6 closed**) filed on [GitHub Issues](https://github.com/Mike008-Div/Soroban_sandbox/issues) with identical issue numbers, titles, and labels.
 
 ## Summary
 
@@ -24,7 +24,7 @@ This file mirrors all **75 open scoped issues** filed on [GitHub Issues](https:/
 
 ### Effort: `trivial` (9)
 
-#### [#41 — Forward options.cwd from statusCommand to getStatus](https://github.com/Mike008-Div/Soroban_sandbox/issues/41)
+#### [#41 — Forward options.cwd from statusCommand to getStatus](https://github.com/Mike008-Div/Soroban_sandbox/issues/41) (Closed by PR #127)
 
 **Labels:** `bug`, `module:cli-core`, `trivial`, `Stellar Wave`, `good first issue`
 
@@ -215,7 +215,7 @@ This file mirrors all **75 open scoped issues** filed on [GitHub Issues](https:/
 
 ### Effort: `trivial` (9)
 
-#### [#56 — Support cross-platform fake soroban binary in deployCommand.test.js](https://github.com/Mike008-Div/Soroban_sandbox/issues/56)
+#### [#56 — Support cross-platform fake soroban binary in deployCommand.test.js](https://github.com/Mike008-Div/Soroban_sandbox/issues/56) (Closed by PR #128)
 
 **Labels:** `bug`, `module:seed-deploy`, `trivial`, `Stellar Wave`, `good first issue`
 
@@ -408,7 +408,7 @@ This file mirrors all **75 open scoped issues** filed on [GitHub Issues](https:/
 
 ### Effort: `trivial` (9)
 
-#### [#71 — Fix examples/scenario.example.json arguments to match SandboxToken](https://github.com/Mike008-Div/Soroban_sandbox/issues/71)
+#### [#71 — Fix examples/scenario.example.json arguments to match SandboxToken](https://github.com/Mike008-Div/Soroban_sandbox/issues/71) (Closed by PR #129)
 
 **Labels:** `bug`, `module:scenarios`, `trivial`, `Stellar Wave`, `good first issue`
 
@@ -601,7 +601,7 @@ This file mirrors all **75 open scoped issues** filed on [GitHub Issues](https:/
 
 ### Effort: `trivial` (9)
 
-#### [#86 — Add dark/light theme toggle to the React dashboard](https://github.com/Mike008-Div/Soroban_sandbox/issues/86)
+#### [#86 — Add dark/light theme toggle to the React dashboard](https://github.com/Mike008-Div/Soroban_sandbox/issues/86) (Closed by PR #131)
 
 **Labels:** `enhancement`, `module:dashboard`, `trivial`, `Stellar Wave`, `good first issue`
 
@@ -796,7 +796,7 @@ This file mirrors all **75 open scoped issues** filed on [GitHub Issues](https:/
 
 ### Effort: `trivial` (9)
 
-#### [#101 — Remove contradictory auth/Address paragraph in examples/contracts/token/README.md](https://github.com/Mike008-Div/Soroban_sandbox/issues/101)
+#### [#101 — Remove contradictory auth/Address paragraph in examples/contracts/token/README.md](https://github.com/Mike008-Div/Soroban_sandbox/issues/101) (Closed by PR #130)
 
 **Labels:** `bug`, `module:contracts-dx`, `trivial`, `Stellar Wave`, `good first issue`
 
@@ -942,7 +942,7 @@ This file mirrors all **75 open scoped issues** filed on [GitHub Issues](https:/
 - [ ] `examples/contracts/counter` compiles to WASM and passes `cargo test`
 - [ ] `examples/counter.scenario.json` passes `validateScenario`
 
-#### [#113 — Speed up CI integration job by installing prebuilt stellar-cli binary](https://github.com/Mike008-Div/Soroban_sandbox/issues/113)
+#### [#113 — Speed up CI integration job by installing prebuilt stellar-cli binary](https://github.com/Mike008-Div/Soroban_sandbox/issues/113) (Closed by PR #132)
 
 **Labels:** `enhancement`, `module:contracts-dx`, `medium`, `Stellar Wave`
 
