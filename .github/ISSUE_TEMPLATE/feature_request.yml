@@ -1,0 +1,54 @@
+name: Feature request
+description: Suggest an improvement or new capability
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [ISSUES.md](https://github.com/Mike008-Div/Soroban_sandbox/blob/main/ISSUES.md)
+        and existing issues first. The module you pick below applies a `module:*` label automatically.
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      description: Which module of Soroban Sandbox would this change? See CONTRIBUTING.md.
+      options:
+        - "module:cli-core — CLI core, init, status, logs, reset, completion, shell/logger"
+        - "module:seed-deploy — seed, deploy, contracts, retry, .sandbox state"
+        - "module:scenarios — run, scenario/config schemas, validation, examples"
+        - "module:dashboard — sandbox ui, Express server, web/ React dashboard"
+        - "module:contracts-dx — Rust token contract, integration tests, docs, CI"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is missing or difficult today? Name real files/functions where applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: what-to-do
+    attributes:
+      label: What to do
+      description: Concrete change or CLI/UI behavior proposed.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Checklist a reviewer can verify, including tests.
+      placeholder: |
+        - [ ] ...
+        - [ ] Unit tests cover the new behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: conduct
+    attributes:
+      label: Code of Conduct
+      options:
+        - label: I agree to follow this project's [Code of Conduct](https://github.com/Mike008-Div/Soroban_sandbox/blob/main/CODE_OF_CONDUCT.md).
+          required: true

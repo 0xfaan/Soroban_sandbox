@@ -1,0 +1,60 @@
+name: Bug report
+description: Something in Soroban Sandbox behaves wrongly or crashes
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please search existing issues and
+        [ISSUES.md](https://github.com/Mike008-Div/Soroban_sandbox/blob/main/ISSUES.md)
+        first. The module you pick below applies a `module:*` label automatically.
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      description: Which module of Soroban Sandbox is affected? See CONTRIBUTING.md.
+      options:
+        - "module:cli-core — CLI core, init, status, logs, reset, completion, shell/logger"
+        - "module:seed-deploy — seed, deploy, contracts, retry, .sandbox state"
+        - "module:scenarios — run, scenario/config schemas, validation, examples"
+        - "module:dashboard — sandbox ui, Express server, web/ React dashboard"
+        - "module:contracts-dx — Rust token contract, integration tests, docs, CI"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Clear description of what failed, including command output and affected files/functions.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact commands you ran from a clean checkout.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node version (`node -v`), Docker version, and `soroban --version`.
+      placeholder: Ubuntu 24.04 / Windows 11, Node 20.x, Docker 27.x, stellar-cli 22.x
+    validations:
+      required: true
+  - type: checkboxes
+    id: conduct
+    attributes:
+      label: Code of Conduct
+      options:
+        - label: I agree to follow this project's [Code of Conduct](https://github.com/Mike008-Div/Soroban_sandbox/blob/main/CODE_OF_CONDUCT.md).
+          required: true

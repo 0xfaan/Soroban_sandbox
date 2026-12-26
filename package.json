@@ -12,8 +12,13 @@
   },
   "scripts": {
     "start": "node src/index.js",
+    "setup": "node scripts/setup.mjs",
+    "lint": "node scripts/lint.mjs",
+    "docs:check": "node scripts/check-doc-links.mjs",
+    "dashboard:build": "npm --prefix web run build",
     "contract:build": "cargo build --manifest-path examples/contracts/token/Cargo.toml --target wasm32-unknown-unknown --release",
     "contract:test": "cargo test --manifest-path examples/contracts/token/Cargo.toml",
+    "contract:fmt": "cargo fmt --manifest-path examples/contracts/token/Cargo.toml --all -- --check",
     "test": "node --test",
     "test:integration": "node --test integration/lifecycle.js"
   },

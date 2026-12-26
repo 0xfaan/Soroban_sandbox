@@ -1,0 +1,65 @@
+"module:cli-core":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/index.js"
+          - "src/commands/init.js"
+          - "src/commands/status.js"
+          - "src/commands/logs.js"
+          - "src/commands/reset.js"
+          - "src/commands/completion.js"
+          - "src/lib/logger.js"
+          - "src/lib/shell.js"
+          - "src/lib/shutdown.js"
+          - "src/lib/gitignore.js"
+          - "test/init.test.js"
+          - "test/status.test.js"
+          - "test/logs.test.js"
+          - "test/reset.test.js"
+          - "test/completion.test.js"
+          - "test/logger.test.js"
+          - "test/shell.test.js"
+          - "test/shutdown.test.js"
+          - "test/gitignore.test.js"
+
+"module:seed-deploy":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/commands/seed.js"
+          - "src/commands/deploy.js"
+          - "src/commands/contracts.js"
+          - "src/lib/retry.js"
+          - "src/lib/state.js"
+          - "test/seed.test.js"
+          - "test/deploy.test.js"
+          - "test/deployCommand.test.js"
+          - "test/contracts.test.js"
+          - "test/retry.test.js"
+          - "test/state.test.js"
+
+"module:scenarios":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/commands/run.js"
+          - "src/lib/runScenario.js"
+          - "src/lib/schemas.js"
+          - "src/lib/validate.js"
+          - "examples/*.json"
+          - "test/runScenario.test.js"
+          - "test/validate.test.js"
+
+"module:dashboard":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/commands/ui.js"
+          - "src/server.js"
+          - "web/**"
+
+"module:contracts-dx":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "examples/contracts/**"
+          - "integration/**"
+          - "docs/**"
+          - "scripts/**"
+          - ".github/**"
+          - ".devcontainer/**"
