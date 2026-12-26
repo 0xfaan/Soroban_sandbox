@@ -75,7 +75,7 @@ test("full lifecycle: init -> seed -> deploy -> run -> reset", async (t) => {
     await fs.copyFile(path.join(REPO_ROOT, "examples", "token.scenario.json"), path.join(dir, "token.scenario.json"));
     const result = sandbox(dir, ["run", "token.scenario.json"]);
     assert.equal(result.code, 0, `run failed:\n${result.stdout}\n${result.stderr}`);
-    assert.match(result.stdout, /3 passed, 0 failed/);
+    assert.match(result.stdout, /3 (?:tests )?passed, 0 (?:tests )?failed/);
     assert.ok(!result.stdout.includes("[FAIL]"), `unexpected failure in run output:\n${result.stdout}`);
   });
 
