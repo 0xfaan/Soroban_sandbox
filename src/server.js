@@ -43,7 +43,7 @@ export function createServer() {
 
   app.post("/api/run", async (req, res) => {
     const { scenarioPath } = req.body;
-    if (!scenarioPath) {
+    if (typeof scenarioPath !== "string" || !scenarioPath.trim()) {
       return res.status(400).json({ error: "scenarioPath is required" });
     }
     try {
