@@ -6,9 +6,28 @@ import { runScenario } from "./lib/runScenario.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+function createRateLimiter({ windowMs = 60_000, max = 120 } = {}) {
+  const hits = new Map();
+  return (req, res, next) => {
+    const key = req.ip || "local";
+    const now = Date.now();
+    const entry = hits.get(key);
+    if (!entry || now - entry.start > windowMs) {
+      hits.set(key, { start: now, count: 1 });
+      return next();
+    }
+    entry.count += 1;
+    if (entry.count > max) {
+      return res.status(429).json({ error: "Too many requests, please try again later." });
+    }
+    return next();
+  };
+}
+
 export function createServer() {
   const app = express();
   app.use(express.json());
+  app.use(createRateLimiter());
 
   app.get("/api/status", async (req, res) => {
     const state = await readJson(STATE_FILE);

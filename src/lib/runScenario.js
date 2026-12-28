@@ -56,7 +56,13 @@ export function matchesExpectation(actual, expect) {
  * Returns structured results instead of just printing, so both the
  * CLI command and the dashboard API can use it.
  */
-export async function runScenario(scenarioPath) {
+export async function runScenario(scenarioPath, { baseDir = process.cwd() } = {}) {
+  const rootDir = path.resolve(baseDir);
+  const resolvedPath = path.resolve(rootDir, scenarioPath);
+  if (resolvedPath !== rootDir && !resolvedPath.startsWith(rootDir + path.sep)) {
+    throw new Error(`Scenario path must be inside the workspace directory: ${scenarioPath}`);
+  }
+
   const state = await readJson(STATE_FILE);
   if (!state?.running) {
     throw new Error("No running sandbox found. Run `sandbox init` first.");
@@ -65,7 +71,7 @@ export async function runScenario(scenarioPath) {
   const accounts = await readJson(ACCOUNTS_FILE, {});
   const contracts = await readJson(CONTRACTS_FILE, {});
 
-  const scenario = JSON.parse(await fs.readFile(scenarioPath, "utf-8"));
+  const scenario = JSON.parse(await fs.readFile(resolvedPath, "utf-8"));
 
   const schemaCheck = validateScenario(scenario);
   if (!schemaCheck.valid) {
