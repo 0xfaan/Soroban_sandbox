@@ -30,3 +30,8 @@ for (const [name, body] of [
     assert.deepEqual(data, { error: "scenarioPath is required" });
   });
 }
+
+test("POST /api/run trims whitespace around scenarioPath", async (t) => {
+  const { data } = await postRun(t, { scenarioPath: "  ../outside.json  " });
+  assert.equal(data.error, "Scenario path must be inside the workspace directory: ../outside.json");
+});

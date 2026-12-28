@@ -47,7 +47,7 @@ export function createServer() {
       return res.status(400).json({ error: "scenarioPath is required" });
     }
     try {
-      const outcome = await runScenario(scenarioPath);
+      const outcome = await runScenario(scenarioPath.trim());
       res.json(outcome);
     } catch (err) {
       res.status(500).json({ error: err.message });
