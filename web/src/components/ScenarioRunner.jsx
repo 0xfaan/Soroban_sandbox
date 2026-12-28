@@ -83,7 +83,7 @@ export default function ScenarioRunner() {
             <button
               className="retry-btn"
               onClick={handleRun}
-              disabled={running}
+              disabled={running || !scenarioPath}
               style={{ marginTop: 8 }}
             >
               Retry Scenario
