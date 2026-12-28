@@ -60,6 +60,9 @@ export function matchesExpectation(actual, expect) {
 export async function runScenario(scenarioPath, { baseDir = process.cwd() } = {}) {
   const rootDir = await fs.realpath(path.resolve(baseDir));
   const candidate = path.resolve(rootDir, scenarioPath);
+  if (candidate !== rootDir && !candidate.startsWith(rootDir + path.sep)) {
+    throw new Error(`Scenario path must be inside the workspace directory: ${scenarioPath}`);
+  }
   const resolvedPath = await fs.realpath(candidate);
   if (resolvedPath !== rootDir && !resolvedPath.startsWith(rootDir + path.sep)) {
     throw new Error(`Scenario path must be inside the workspace directory: ${scenarioPath}`);
