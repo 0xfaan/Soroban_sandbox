@@ -1,4 +1,5 @@
 import { promises as fs } from "fs";
+import path from "path";
 import { run } from "./shell.js";
 import { readJson, STATE_FILE, ACCOUNTS_FILE, CONTRACTS_FILE } from "./state.js";
 import { validateScenario } from "./validate.js";
