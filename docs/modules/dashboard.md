@@ -18,7 +18,7 @@
 | `GET /api/status` | Contents of `.sandbox/state.json`, or `{ running: false }` |
 | `GET /api/accounts` | Seeded accounts mapped to `{ publicKey, startingBalance }` (secrets stripped) |
 | `GET /api/contracts` | Contents of `.sandbox/contracts.json` |
-| `POST /api/run` | Accepts `{ scenarioPath }`, calls `runScenario(scenarioPath)`, returns `{ results, passed, failed }` |
+| `POST /api/run` | Accepts `{ scenarioPath }`, calls `runScenario(scenarioPath)`, returns `{ results, passed, failed }`; responds `400` when `scenarioPath` is missing or blank |
 
 ## Development & Build
 
