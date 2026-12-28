@@ -58,8 +58,9 @@ export function matchesExpectation(actual, expect) {
  * CLI command and the dashboard API can use it.
  */
 export async function runScenario(scenarioPath, { baseDir = process.cwd() } = {}) {
-  const rootDir = path.resolve(baseDir);
-  const resolvedPath = path.resolve(rootDir, scenarioPath);
+  const rootDir = await fs.realpath(path.resolve(baseDir));
+  const candidate = path.resolve(rootDir, scenarioPath);
+  const resolvedPath = await fs.realpath(candidate);
   if (resolvedPath !== rootDir && !resolvedPath.startsWith(rootDir + path.sep)) {
     throw new Error(`Scenario path must be inside the workspace directory: ${scenarioPath}`);
   }
