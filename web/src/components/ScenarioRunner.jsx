@@ -61,7 +61,7 @@ export default function ScenarioRunner() {
         />
         <button
           onClick={handleRun}
-          disabled={running}
+          disabled={running || !scenarioPath}
           aria-label={running ? "Executing scenario..." : "Run scenario"}
         >
           {running ? "Running..." : "Run"}
