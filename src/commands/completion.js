@@ -64,6 +64,7 @@ const GENERATORS = {
   bash: generateBashCompletion,
   zsh: generateZshCompletion,
   powershell: generatePowerShellCompletion,
+  fish: generateFishCompletion,
 };
 
 export function completionCommand(shell) {

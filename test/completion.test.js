@@ -43,11 +43,11 @@ test("completionCommand errors on an unsupported shell", () => {
   const errors = [];
   console.error = (msg) => errors.push(msg);
   try {
-    completionCommand("fish");
+    completionCommand("tcsh");
   } finally {
     console.error = original;
     process.exitCode = 0; // completionCommand sets exitCode = 1 on failure
   }
   assert.equal(errors.length, 1);
-  assert.match(errors[0], /Unknown shell "fish"/);
+  assert.match(errors[0], /Unknown shell "tcsh"/);
 });
