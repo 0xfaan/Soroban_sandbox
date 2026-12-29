@@ -5,9 +5,10 @@ export default function ScenarioRunner() {
   const [outcome, setOutcome] = useState(null);
   const [running, setRunning] = useState(false);
   const [error, setError] = useState(null);
+  const scenarioPath = path.trim();
 
   async function handleRun() {
-    if (!path.trim()) {
+    if (!scenarioPath) {
       setError("Scenario path cannot be empty.");
       setOutcome(null);
       return;
@@ -19,7 +20,7 @@ export default function ScenarioRunner() {
       const res = await fetch("/api/run", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ scenarioPath: path.trim() }),
+        body: JSON.stringify({ scenarioPath }),
       });
       let data;
       try {
@@ -60,7 +61,7 @@ export default function ScenarioRunner() {
         />
         <button
           onClick={handleRun}
-          disabled={running}
+          disabled={running || !scenarioPath}
           aria-label={running ? "Executing scenario..." : "Run scenario"}
         >
           {running ? "Running..." : "Run"}
@@ -82,7 +83,7 @@ export default function ScenarioRunner() {
             <button
               className="retry-btn"
               onClick={handleRun}
-              disabled={running}
+              disabled={running || !scenarioPath}
               style={{ marginTop: 8 }}
             >
               Retry Scenario
